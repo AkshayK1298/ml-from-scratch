@@ -16,6 +16,9 @@ class LinearRegression:
         # Recorded during training
         self.losses = []        # MSE after each epoch, for plotting the training curve
     
-    
+    def predict(self, X): 
+        #return a prediction for each row of x: y_hat = wX + b
+        return X @ self.w + self.b 
 
+    
 
