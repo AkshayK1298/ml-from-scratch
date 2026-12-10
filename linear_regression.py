@@ -1,36 +1,21 @@
-import numpy as np
-import matplotlib.pyplot as plt
-
+import numpy as np #Use for math
+import matplotlib.pyplot as plt #Visualizing results
 
 class LinearRegression:
-    """Linear regression trained with gradient descent, using only NumPy."""
-
-    def __init__(self, lr=0.01, epochs=1000):
-        self.lr = lr              # learning rate (eta)
-        self.epochs = epochs      # number of gradient descent steps
-        self.w = None             # weights (slope), set in fit()
-        self.b = 0.0              # bias (intercept)
-        self.losses = []          # MSE after each epoch, for plotting
-
-    def _mse(self, y, y_pred): #m Mean Squared Error: the average of the squared residuals 
-        return ((y - y_pred) ** 2).mean()
+    def __init__(self, lr=0.01, epochs = 1000) #lr is small enough so that while doing gradient descent it doesn't overshoot. 
+    #epochs high to update w and b to be accurate. 
     
-    def fit(self, X, y):
-        n_samples, n_features = X.shape
-        self.w = np.zeros(n_features)
-        self.losses = []
-        for _ in range(self.epochs):
-            y_pred = self.predict(X)
-            # TODO: residuals for every point at once
-            # TODO: dw and db from your derived gradients
-            # TODO: update self.w and self.b (compute both gradients first!)
-            # TODO: append this epoch's MSE to self.losses
-        return self
+        #settings or hyperparameters that are passed in by the caller or default to the set values. 
+        self.lr = 0.01
+        self.epochs = 1000
+        
+        # Learned by the fit() function 
+        self.b = 0.0 #y intercept 
+        self.w = None #slope(s) create one per feature once num of features is known they will be created in fit()
+        
+        # Recorded during training
+        self.losses = []        # MSE after each epoch, for plotting the training curve
+    
+    
 
-    def predict(self, X):
-        return X @ self.w + self.b
 
-    def score(self, X, y):
-        """Return R^2 = 1 - RSS/TSS."""
-        # TODO
-        pass
