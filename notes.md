@@ -7,7 +7,7 @@
 ### Deriving the gradient
 
 ### Connections
-
-<!-- e.g. gradient descent as Euler's method, feature transforms like the t^2 physics trick -->
+    -Gradient descent basically euler's method
+    -Feature transforms => linearization
 
 ### Questions I still have
