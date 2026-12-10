@@ -20,5 +20,7 @@ class LinearRegression:
         #return a prediction for each row of x: y_hat = wX + b
         return X @ self.w + self.b 
 
-    
+    def mse(self, y, y_pred): 
+        #Calculate mean square error for each prediction
+        return ((y - y_pred) ** 2).mean() 
 
